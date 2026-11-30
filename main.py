@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import re
@@ -247,6 +248,11 @@ async def send_long_message(update: Update, text: str):
 
 # মেইন ফাংশন
 def main():
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     if not BOT_TOKEN:
         raise ValueError("BOT_TOKEN সেট করা হয়নি! Environment Variable বা BOT_TOKEN-এ টোকেন বসাও।")
 
